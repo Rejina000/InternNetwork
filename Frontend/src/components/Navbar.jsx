@@ -22,7 +22,7 @@ export default function Navbar() {
   <img
     src={internNetworkLogoDark}
     alt="InternNetwork"
-    className="h-14 w-auto max-w-[300px] object-contain sm:h-16"
+    className="h-18 w-auto max-w-[300px] object-contain sm:h-16"
   />
 </Link>
         {/* Right Side: Stacked Nav + Divider + Auth Actions */}
