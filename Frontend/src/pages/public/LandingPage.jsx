@@ -57,7 +57,14 @@ const HOW_IT_WORKS_STEPS = [
     icon: Upload,
     previewTitle: 'Full-CV Skill Extraction',
     previewText:
-      'Text is parsed from your entire PDF CV and normalised via our synonym dictionary (e.g., JS → JavaScript, ReactJS → React).',
+      'Text is parsed from your entire PDF CV and normalised via our synonym dictionary before you confirm your final skill list.',
+    highlights: ['PDF Text Parsing', 'Synonym Normalisation', 'Student Confirmation'],
+    examples: [
+      { label: 'JS → JavaScript', tone: 'matched' },
+      { label: 'ReactJS → React', tone: 'matched' },
+      { label: 'Node → Node.js', tone: 'matched' },
+    ],
+    footerNote: 'Unconfirmed or misread skills can be edited before matching.',
   },
   {
     step: 2,
@@ -67,7 +74,14 @@ const HOW_IT_WORKS_STEPS = [
     icon: Compass,
     previewTitle: 'Explainable Rule-Based Scoring',
     previewText:
-      'Every listing shows exact matched vs. missing skills using (Matched Required Skills ÷ Total Required Skills) × 100.',
+      'Every listing uses (Matched Required Skills ÷ Total Required Skills) × 100 so students and recruiters see the exact score breakdown.',
+    highlights: ['4 / 5 Matched = 80%', 'Two-Way Ranking', 'Transparent Gaps'],
+    examples: [
+      { label: 'React (Matched)', tone: 'matched' },
+      { label: 'Node.js (Matched)', tone: 'matched' },
+      { label: 'Docker (Missing)', tone: 'missing' },
+    ],
+    footerNote: 'No black-box ML training—every percentage is auditable.',
   },
   {
     step: 3,
@@ -77,7 +91,14 @@ const HOW_IT_WORKS_STEPS = [
     icon: TrendingUp,
     previewTitle: 'End-to-End Application Status',
     previewText:
-      'Track each application cleanly through Pending, Shortlisted, Selected, and Rejected stages.',
+      'Follow each submitted application through clear lifecycle stages with recruiter review notes and match context.',
+    highlights: ['Pending', 'Shortlisted', 'Selected', 'Rejected'],
+    examples: [
+      { label: '1. Pending', tone: 'neutral' },
+      { label: '2. Shortlisted', tone: 'matched' },
+      { label: '3. Selected / Rejected', tone: 'missing' },
+    ],
+    footerNote: 'Students see live status updates; recruiters manage shortlists.',
   },
 ];
 
@@ -398,7 +419,7 @@ export default function LandingPage() {
             From CV upload to application tracking in three clear steps.
           </p>
 
-          <div className="mt-8 grid items-center gap-8 lg:grid-cols-12">
+          <div className="mt-8 grid items-stretch gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               {HOW_IT_WORKS_STEPS.map((item) => {
                 const isActive = activeStep === item.step;
@@ -436,20 +457,72 @@ export default function LandingPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="flex h-72 flex-col items-center justify-center rounded-2xl border border-[#E2E8F0] bg-white p-8 text-center shadow-sm">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#2563EB]">
-                  {currentStep && <currentStep.icon className="h-7 w-7" />}
+              {currentStep && (
+                <div className="flex h-full min-h-[290px] flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-sm">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
+                          <currentStep.icon className="h-6 w-6" />
+                        </div>
+                        <div>
+                          <span className="rounded-full bg-[#EFF6FF] px-3 py-0.5 text-xs font-semibold text-[#2563EB]">
+                            Step {currentStep.step} of 3
+                          </span>
+                          <h3 className="mt-1.5 text-lg font-bold text-[#172B4D]">
+                            {currentStep.previewTitle}
+                          </h3>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="mt-4 text-sm leading-relaxed text-[#475569]">
+                      {currentStep.previewText}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {currentStep.highlights.map((chip) => (
+                        <span
+                          key={chip}
+                          className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#172B4D]"
+                        >
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {currentStep.examples.map((ex) => {
+                        const styles =
+                          ex.tone === 'matched'
+                            ? 'bg-[#DCFCE7] text-[#166534]'
+                            : ex.tone === 'missing'
+                              ? 'bg-[#FEF3C7] text-[#92400E]'
+                              : 'bg-[#F1F5F9] text-[#334155]';
+                        return (
+                          <span
+                            key={ex.label}
+                            className={`rounded-md px-2.5 py-1 text-xs font-medium ${styles}`}
+                          >
+                            {ex.label}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex items-center justify-between border-t border-[#F1F5F9] pt-4 text-xs text-[#64748B]">
+                    <span>{currentStep.footerNote}</span>
+                    <Link
+                      to="/login"
+                      className="inline-flex items-center gap-1 font-semibold text-[#2563EB] hover:underline"
+                    >
+                      Try in portal
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
                 </div>
-                <span className="mt-4 rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[#2563EB]">
-                  Step {currentStep?.step} of 3
-                </span>
-                <h3 className="mt-3 text-lg font-bold text-[#172B4D]">
-                  {currentStep?.previewTitle}
-                </h3>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-[#475569]">
-                  {currentStep?.previewText}
-                </p>
-              </div>
+              )}
             </div>
           </div>
         </div>
