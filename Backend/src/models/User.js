@@ -28,6 +28,16 @@ const userSchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+    university: { 
+      type: String,
+       trim: true, 
+       default: '' 
+      },
+    course: { 
+      type: String, 
+      trim: true, 
+      default: '' 
+    },
   },
   { timestamps: true }
 );

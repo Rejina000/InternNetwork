@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import LandingPage from './pages/public/LandingPage';
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
+import StudentDashboard from './pages/student/StudentDashboard';
 
 function PlaceholderView({ title }) {
   return (
@@ -43,10 +44,7 @@ export default function App() {
         />
 
         {/* Role-based dashboards */}
-        <Route
-          path="/student/dashboard"
-          element={<PlaceholderView title="Student Dashboard" />}
-        />
+        <Route path="/student/dashboard" element={<StudentDashboard />} />
         <Route
           path="/recruiter/dashboard"
           element={<PlaceholderView title="Recruiter Dashboard" />}

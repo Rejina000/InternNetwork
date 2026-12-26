@@ -12,13 +12,13 @@ function signToken(user) {
 
 async function register(req, res) {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password, role, university, course } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'Name, email, and password are required.' });
     }
 
-    if (password.length < 6) {
+    if (password.length < 8) {
       return res.status(400).json({ message: 'Password must be at least 6 characters.' });
     }
 
@@ -37,6 +37,8 @@ async function register(req, res) {
       email: normalizedEmail,
       passwordHash,
       role: requestedRole,
+      university: requestedRole === 'student' ? (university || '').trim() : '',
+      course: requestedRole === 'student' ? (course || '').trim() : '',
     });
 
     const token = signToken(user);
@@ -49,6 +51,8 @@ async function register(req, res) {
         name: user.name,
         email: user.email,
         role: user.role,
+        university: user.university || '',
+        course: user.course || '',
       },
     });
   } catch (error) {
@@ -90,6 +94,8 @@ async function login(req, res) {
         name: user.name,
         email: user.email,
         role: user.role,
+        university: user.university || '',
+        course: user.course || '',
       },
     });
   } catch (error) {

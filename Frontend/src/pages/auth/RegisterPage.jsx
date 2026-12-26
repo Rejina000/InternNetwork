@@ -13,24 +13,20 @@ export default function RegisterPage({ initialRole = 'student' }) {
     setErrorMessage('');
 
     try {
-      const data = await registerUser(payload);
-      const userRole = data?.user?.role || data?.role || payload.role;
+      await registerUser(payload);
 
-      if (data?.token) {
-        localStorage.setItem('token', data.token);
-        if (userRole) localStorage.setItem('role', userRole);
-
-        if (userRole === 'recruiter') {
-          navigate('/recruiter/dashboard');
-        } else {
-          navigate('/student/dashboard');
-        }
-      } else {
-        navigate('/login');
-      }
-    } catch (error) {
+      // Do not store auth tokens here; send the user to /login to sign in
+      navigate('/login', {
+        replace: true,
+        state: {
+          registeredEmail: payload.email,
+          registeredMessage: 'Account created. Please log in to continue.',
+        },
+      });
+    } catch (err) {
       setErrorMessage(
-        error.message || 'Unable to create account. Please try again.'
+        err.response?.data?.message ||
+          'Registration failed. Please check your details and try again.'
       );
     } finally {
       setIsLoading(false);

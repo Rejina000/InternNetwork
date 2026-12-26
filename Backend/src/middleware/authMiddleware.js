@@ -11,7 +11,9 @@ async function verifyToken(req, res, next) {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(decoded.id).select('_id name email role isActive');
+    const user = await User.findById(decoded.id).select(
+      '_id name email role isActive university course'
+    );
 
     if (!user || !user.isActive) {
       return res.status(401).json({ message: 'Account is inactive or no longer exists.' });
@@ -22,6 +24,8 @@ async function verifyToken(req, res, next) {
       name: user.name,
       email: user.email,
       role: user.role,
+      university: user.university || '',
+      course: user.course || '',
     };
     next();
   } catch (error) {
